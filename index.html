@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optical Cables & Connectors — A Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  /* ===================== RESET & BASE ===================== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #04060d;
+    --surface: #080c18;
+    --glass: rgba(10,20,50,0.55);
+    --accent: #00d4ff;
+    --accent2: #7b5ea7;
+    --accent3: #ff6b35;
+    --gold: #c9a84c;
+    --text: #dce8f0;
+    --muted: #6a7f95;
+    --border: rgba(0,212,255,0.15);
+    --glow: 0 0 40px rgba(0,212,255,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ===================== CUSTOM CURSOR ===================== */
+  #cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    transition: transform 0.1s ease;
+    box-shadow: 0 0 20px var(--accent), 0 0 40px rgba(0,212,255,0.4);
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 9998;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(0,212,255,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: transform 0.25s ease, width 0.25s ease, height 0.25s ease;
+  }
+
+  /* ===================== FIBER CANVAS BG ===================== */
+  #fiber-bg {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  /* ===================== NAVIGATION ===================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(4,6,13,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(0,212,255,0.5);
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); text-shadow: 0 0 12px var(--accent); }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 40%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(220,232,240,0.65);
+    margin-top: 24px;
+    max-width: 640px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-divider {
+    width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 40px auto;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ===================== SECTIONS ===================== */
+  section {
+    position: relative; z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+  section.full-width { max-width: none; padding: 100px 0; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 60px; height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 32px;
+    color: #ffffff;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .lead {
+    font-size: 1.15rem;
+    color: rgba(220,232,240,0.8);
+    max-width: 780px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  p { margin-bottom: 20px; color: rgba(220,232,240,0.75); }
+
+  /* ===================== GLASS CARDS ===================== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 36px 32px;
+    backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  .card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,212,255,0.04) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--glow); border-color: rgba(0,212,255,0.35); }
+  .card:hover::before { opacity: 1; }
+  .card-icon {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    display: block;
+    filter: drop-shadow(0 0 12px var(--accent));
+  }
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .card p { font-size: 0.92rem; color: var(--muted); margin: 0; line-height: 1.7; }
+  .card .tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.3);
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+
+  /* ===================== DIAGRAM SECTIONS ===================== */
+  .diagram-wrap {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 48px;
+    margin: 48px 0;
+    backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+  }
+  .diagram-wrap::after {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ===================== FIBER ANATOMY SVG ===================== */
+  .anatomy-svg { width: 100%; max-width: 700px; display: block; margin: 0 auto; }
+
+  /* ===================== SPEC TABLE ===================== */
+  .spec-table {
+    width: 100%; border-collapse: collapse;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    margin-top: 32px;
+  }
+  .spec-table thead tr {
+    border-bottom: 1px solid var(--accent);
+  }
+  .spec-table th {
+    text-align: left;
+    padding: 14px 20px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+  }
+  .spec-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(0,212,255,0.06);
+    color: rgba(220,232,240,0.75);
+    vertical-align: top;
+  }
+  .spec-table tr:hover td { background: rgba(0,212,255,0.03); color: var(--text); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 1px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+  .badge-sm { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .badge-mm { background: rgba(123,94,167,0.2); color: #b89fd8; }
+  .badge-good { background: rgba(52,211,153,0.15); color: #34d399; }
+  .badge-high { background: rgba(255,107,53,0.15); color: var(--accent3); }
+
+  /* ===================== CONNECTOR SHOWCASE ===================== */
+  .connector-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 48px;
+    border: 1px solid var(--border);
+  }
+  .connector-item {
+    padding: 40px 28px;
+    background: var(--glass);
+    text-align: center;
+    transition: background 0.35s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .connector-item::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    transform: scaleX(0);
+    transition: transform 0.35s;
+  }
+  .connector-item:hover { background: rgba(0,212,255,0.05); }
+  .connector-item:hover::before { transform: scaleX(1); }
+  .connector-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .connector-full {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .connector-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.88rem;
+    color: rgba(220,232,240,0.6);
+    line-height: 1.6;
+  }
+  .connector-svg-wrap {
+    margin: 0 auto 20px;
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===================== CALLOUT ===================== */
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 24px 32px;
+    background: rgba(0,212,255,0.04);
+    margin: 40px 0;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: rgba(220,232,240,0.8);
+    position: relative;
+  }
+  .callout::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--accent);
+    opacity: 0.2;
+    position: absolute;
+    top: -20px; left: 20px;
+    line-height: 1;
+  }
+  .callout-source {
+    display: block;
+    margin-top: 16px;
+    font-style: normal;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  /* ===================== TWO-COL LAYOUT ===================== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+  }
+
+  /* ===================== NUMBERED LIST ===================== */
+  .numbered-list { list-style: none; counter-reset: item; margin: 0; padding: 0; }
+  .numbered-list li {
+    counter-increment: item;
+    display: flex; gap: 24px; align-items: flex-start;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(0,212,255,0.06);
+  }
+  .numbered-list li:last-child { border-bottom: none; }
+  .numbered-list li::before {
+    content: counter(item, decimal-leading-zero);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--border);
+    line-height: 1;
+    min-width: 52px;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .numbered-list li:hover::before { color: var(--accent); }
+  .numbered-list li .list-content h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .numbered-list li .list-content p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ===================== HIGHLIGHT STAT ===================== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2px;
+    margin: 60px 0;
+    border: 1px solid var(--border);
+  }
+  .stat-item {
+    padding: 40px 28px;
+    background: var(--glass);
+    text-align: center;
+    position: relative;
+  }
+  .stat-item::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent2), transparent);
+  }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+    text-shadow: 0 0 30px rgba(0,212,255,0.3);
+  }
+  .stat-unit {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    display: block;
+    margin-top: 4px;
+  }
+  .stat-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 12px;
+    display: block;
+  }
+
+  /* ===================== SECTION DIVIDER ===================== */
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--accent), var(--border), transparent);
+    margin: 0;
+    position: relative; z-index: 1;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    position: relative; z-index: 1;
+    padding: 60px 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+  footer .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 16px;
+    letter-spacing: 0.15em;
+    text-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+
+  /* ===================== ANIMATIONS ===================== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.15); }
+    50% { box-shadow: 0 0 40px rgba(0,212,255,0.35); }
+  }
+
+  /* ===================== SCROLL REVEAL ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===================== PROGRESS BAR ===================== */
+  #progress {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.1s linear;
+  }
+
+  /* ===================== INLINE HIGHLIGHT ===================== */
+  .hl { color: var(--accent); font-style: italic; }
+  .hl2 { color: var(--gold); }
+  .mono { font-family: 'Space Mono', monospace; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress"></div>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Fiber Background Canvas -->
+<canvas id="fiber-bg"></canvas>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">OPTIFIBER</div>
+  <ul class="nav-links">
+    <li><a href="#intro">Overview</a></li>
+    <li><a href="#anatomy">Anatomy</a></li>
+    <li><a href="#types">Cable Types</a></li>
+    <li><a href="#connectors">Connectors</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#applications">Applications</a></li>
+    <li><a href="#installation">Installation</a></li>
+  </ul>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <p class="hero-eyebrow">A Complete Technical Guide</p>
+  <h1>Optical<br>Cables &amp;<br>Connectors</h1>
+  <p class="hero-sub">Transmitting light at the speed of data — the complete science, engineering, and application of fiber optic technology</p>
+  <div class="hero-divider"></div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ===================== INTRODUCTION ===================== -->
+<section id="intro">
+  <div class="reveal">
+    <div class="section-label">01 — Introduction</div>
+    <h2 class="section-title">What is <em>Fiber Optics?</em></h2>
+  </div>
+  <div class="two-col">
+    <div class="reveal reveal-delay-1">
+      <p class="lead">Fiber optic technology harnesses the fundamental physics of light to transmit data at extraordinary speeds over vast distances with minimal signal loss.</p>
+      <p>An optical fiber is a flexible, transparent strand of glass or plastic — thinner than a human hair — that carries light signals from one end to the other using the principle of <span class="hl">total internal reflection</span>. Unlike copper cables that transmit electrical signals, optical fibers transmit photons, which travel at the speed of light inside the glass core.</p>
+      <p>First demonstrated theoretically by John Tyndall in 1870 and developed into practical communications technology in the 1970s, fiber optic communications have revolutionized global telecommunications, enabling the modern internet, long-distance telephony, cable television, and high-speed local area networks.</p>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="callout">
+        Light travels through glass fiber at approximately two-thirds the speed of light in a vacuum — roughly 200,000 kilometers per second.
+        <span class="callout-source">— Principle of Optical Fiber Transmission</span>
+      </div>
+      <p>The history of fiber optics stretches from ancient glass blowers who noted that light could travel through glass rods, to Charles Kao's Nobel Prize-winning work in the 1960s that established the theoretical framework for low-loss optical fibers. Today, submarine fiber optic cables span every ocean, forming the backbone of the global internet.</p>
+    </div>
+  </div>
+
+  <div class="stats-row reveal">
+    <div class="stat-item">
+      <span class="stat-number">200K</span>
+      <span class="stat-unit">km/s</span>
+      <span class="stat-label">Speed of Light in Fiber</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">0.2</span>
+      <span class="stat-unit">dB/km</span>
+      <span class="stat-label">Minimum Attenuation (SMF)</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">100+</span>
+      <span class="stat-unit">Tbps</span>
+      <span class="stat-label">Max Theoretical Bandwidth</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">1550</span>
+      <span class="stat-unit">nm</span>
+      <span class="stat-label">Optimal Wavelength (DWDM)</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">80+</span>
+      <span class="stat-unit">km</span>
+      <span class="stat-label">Max Reach Without Repeater</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== ANATOMY ===================== -->
+<section id="anatomy">
+  <div class="reveal">
+    <div class="section-label">02 — Anatomy</div>
+    <h2 class="section-title">Anatomy of an <em>Optical Fiber</em></h2>
+    <p class="lead">Every optical fiber, regardless of its application, is built from the same fundamental layered structure — each layer serving a precise physical or protective purpose.</p>
+  </div>
+
+  <div class="diagram-wrap reveal">
+    <svg class="anatomy-svg" viewBox="0 0 700 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cable cross-section end view -->
+      <!-- Outer Jacket -->
+      <circle cx="110" cy="110" r="95" fill="#1a2240" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+      <!-- Strength Members -->
+      <circle cx="110" cy="110" r="80" fill="#141c35"/>
+      <!-- Buffer -->
+      <circle cx="110" cy="110" r="62" fill="#0d1525" stroke="rgba(123,94,167,0.3)" stroke-width="1"/>
+      <!-- Cladding -->
+      <circle cx="110" cy="110" r="45" fill="#0a1020" stroke="rgba(0,212,255,0.4)" stroke-width="1.5"/>
+      <!-- Core -->
+      <circle cx="110" cy="110" r="18" fill="rgba(0,212,255,0.08)" stroke="rgba(0,212,255,0.9)" stroke-width="1.5"/>
+      <!-- Light beam animation in core -->
+      <circle cx="110" cy="110" r="14">
+        <animate attributeName="r" values="8;14;8" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="fill" values="rgba(0,212,255,0.3);rgba(0,212,255,0.6);rgba(0,212,255,0.3)" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="110" cy="110" r="6" fill="rgba(0,212,255,0.9)">
+        <animate attributeName="r" values="4;7;4" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Label lines -->
+      <!-- Core -->
+      <line x1="124" y1="100" x2="210" y2="62" stroke="rgba(0,212,255,0.5)" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="215" y="58" fill="#00d4ff" font-family="Space Mono, monospace" font-size="9" letter-spacing="1">CORE</text>
+      <text x="215" y="70" fill="#6a7f95" font-family="Space Mono, monospace" font-size="7">8–62.5 μm diameter</text>
+
+      <!-- Cladding -->
+      <line x1="152" y1="90" x2="310" y2="42" stroke="rgba(0,212,255,0.3)" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="315" y="38" fill="#00d4ff" font-family="Space Mono, monospace" font-size="9" letter-spacing="1">CLADDING</text>
+      <text x="315" y="50" fill="#6a7f95" font-family="Space Mono, monospace" font-size="7">125 μm diameter, lower refractive index</text>
+
+      <!-- Buffer -->
+      <line x1="160" y1="115" x2="310" y2="90" stroke="rgba(123,94,167,0.5)" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="315" y="86" fill="#b89fd8" font-family="Space Mono, monospace" font-size="9" letter-spacing="1">BUFFER COATING</text>
+      <text x="315" y="98" fill="#6a7f95" font-family="Space Mono, monospace" font-size="7">250–900 μm, acrylate protection</text>
+
+      <!-- Strength member -->
+      <line x1="155" y1="145" x2="310" y2="138" stroke="rgba(201,168,76,0.4)" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="315" y="134" fill="#c9a84c" font-family="Space Mono, monospace" font-size="9" letter-spacing="1">STRENGTH MEMBERS</text>
+      <text x="315" y="146" fill="#6a7f95" font-family="Space Mono, monospace" font-size="7">Aramid yarn (Kevlar®), fiberglass rods</text>
+
+      <!-- Jacket -->
+      <line x1="140" y1="195" x2="310" y2="186" stroke="rgba(255,107,53,0.4)" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="315" y="182" fill="#ff6b35" font-family="Space Mono, monospace" font-size="9" letter-spacing="1">OUTER JACKET</text>
+      <text x="315" y="194" fill="#6a7f95" font-family="Space Mono, monospace" font-size="7">PVC, LSZH, PE — environmental protection</text>
+
+      <!-- Side view label -->
+      <text x="60" y="210" fill="rgba(106,127,149,0.5)" font-family="Space Mono, monospace" font-size="7" letter-spacing="1">CROSS-SECTION VIEW</text>
+    </svg>
+  </div>
+
+  <div class="card-grid reveal">
+    <div class="card">
+      <span class="card-icon">💡</span>
+      <h3>Core</h3>
+      <p>The innermost layer made of ultra-pure silica glass (SiO₂) with trace dopants (usually germanium) to raise the refractive index. This is where light actually propagates. Single-mode fibers have a core of 8–9 μm; multimode fibers range from 50–62.5 μm.</p>
+      <span class="tag">Refractive index: ~1.468</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔮</span>
+      <h3>Cladding</h3>
+      <p>Surrounds the core with a slightly lower refractive index (~1.460). This difference — the numerical aperture — is what causes total internal reflection (TIR), trapping light inside the core. Standard cladding diameter is 125 μm for virtually all fiber types.</p>
+      <span class="tag">Silica glass, lower n</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛡️</span>
+      <h3>Buffer Coating</h3>
+      <p>A soft primary acrylate coating applied immediately after drawing, protecting the glass from moisture, abrasion, and handling damage. Tight-buffered cable uses a 900 μm coating; loose-tube uses a 250 μm coating with gel filling in the tube.</p>
+      <span class="tag">250–900 μm diameter</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <h3>Strength Members</h3>
+      <p>Aramid yarn (Kevlar®) or fiberglass rods provide tensile strength, preventing the glass fiber from being stretched beyond its breaking point during installation and use. They run parallel to the fiber and bear the mechanical load.</p>
+      <span class="tag">Kevlar® / GRP rods</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧱</span>
+      <h3>Outer Jacket</h3>
+      <p>The final protective layer of PVC, LSZH (low-smoke zero-halogen), or polyethylene. The jacket color-codes cable type (yellow = single-mode, orange/aqua = multimode) and provides environmental protection against UV, moisture, chemicals, and rodents.</p>
+      <span class="tag">PVC / LSZH / PE</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔬</span>
+      <h3>Total Internal Reflection</h3>
+      <p>The physics that makes fiber work. When light traveling in a denser medium (core) hits the interface with a less dense medium (cladding) at an angle greater than the critical angle, it reflects entirely back — no energy escapes. This is TIR.</p>
+      <span class="tag">θc = arcsin(n₂/n₁)</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== CABLE TYPES ===================== -->
+<section id="types">
+  <div class="reveal">
+    <div class="section-label">03 — Cable Types</div>
+    <h2 class="section-title">Single-Mode vs <em>Multi-Mode</em></h2>
+    <p class="lead">The two fundamental classifications of optical fiber differ in core size, light propagation characteristics, cost, and intended application distance.</p>
+  </div>
+
+  <div class="two-col reveal">
+    <div class="diagram-wrap" style="margin:0">
+      <div class="section-label" style="color:#c9a84c; font-size:0.6rem; margin-bottom:16px">
+        <span>Single-Mode Fiber (SMF)</span>
+      </div>
+      <svg viewBox="0 0 320 160" fill="none" style="width:100%; margin-bottom:20px">
+        <!-- Core tiny -->
+        <rect x="40" y="72" width="240" height="16" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.8)" stroke-width="1"/>
+        <!-- Cladding -->
+        <rect x="40" y="44" width="240" height="72" fill="none" stroke="rgba(0,212,255,0.25)" stroke-width="1" stroke-dasharray="4,2"/>
+        <!-- Single mode - straight beam -->
+        <path d="M 50 80 L 270 80" stroke="#00d4ff" stroke-width="2" stroke-linecap="round">
+          <animate attributeName="stroke-dashoffset" values="0;-30" dur="1.5s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-dasharray" values="10,5" dur="1.5s" repeatCount="indefinite"/>
+        </path>
+        <!-- Labels -->
+        <text x="155" y="73" fill="#00d4ff" text-anchor="middle" font-family="Space Mono, monospace" font-size="7">CORE 8–9 μm</text>
+        <text x="155" y="34" fill="#6a7f95" text-anchor="middle" font-family="Space Mono, monospace" font-size="7">CLADDING 125 μm</text>
+        <text x="155" y="148" fill="#c9a84c" text-anchor="middle" font-family="Space Mono, monospace" font-size="7">ONE MODE · OS1/OS2 · YELLOW JACKET</text>
+      </svg>
+      <p style="font-size:0.88rem; color:var(--muted); line-height:1.7; margin:0">A tiny core allows only a single mode (path) of light to propagate. This eliminates modal dispersion entirely, allowing transmission over distances up to 80+ km at speeds of 10 Gbps, 40 Gbps, 100 Gbps, and beyond. SMF is the backbone of telecommunications networks worldwide.</p>
+      <br>
+      <table style="width:100%; font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--muted)">
+        <tr><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06); color:var(--accent)">Core Diameter</td><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06)">8–9 μm</td></tr>
+        <tr><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06); color:var(--accent)">Jacket Color</td><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06)">Yellow</td></tr>
+        <tr><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06); color:var(--accent)">Wavelengths</td><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06)">1310 nm, 1550 nm</td></tr>
+        <tr><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06); color:var(--accent)">Distance</td><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06)">Up to 80+ km</td></tr>
+        <tr><td style="padding:6px 0; color:var(--accent)">Standards</td><td style="padding:6px 0">G.652, G.655, G.657</td></tr>
+      </table>
+    </div>
+
+    <div class="diagram-wrap" style="margin:0">
+      <div class="section-label" style="color:#b89fd8; font-size:0.6rem; margin-bottom:16px">
+        <span>Multi-Mode Fiber (MMF)</span>
+      </div>
+      <svg viewBox="0 0 320 160" fill="none" style="width:100%; margin-bottom:20px">
+        <!-- Core wide -->
+        <rect x="40" y="44" width="240" height="72" fill="rgba(123,94,167,0.08)" stroke="rgba(123,94,167,0.6)" stroke-width="1"/>
+        <!-- Multiple modes - zigzag beams -->
+        <path d="M50 60 L90 100 L130 60 L170 100 L210 60 L250 100 L270 80" stroke="#b89fd8" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+          <animate attributeName="stroke-dashoffset" values="0;-20" dur="1s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-dasharray" values="8,4" dur="1s" repeatCount="indefinite"/>
+        </path>
+        <path d="M50 80 L270 80" stroke="#7b5ea7" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+          <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.2s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-dasharray" values="8,4" dur="1.2s" repeatCount="indefinite"/>
+        </path>
+        <path d="M50 100 L90 60 L130 100 L170 60 L210 100 L250 60 L270 80" stroke="#9d7ac0" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+          <animate attributeName="stroke-dashoffset" values="0;-20" dur="0.9s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-dasharray" values="8,4" dur="0.9s" repeatCount="indefinite"/>
+        </path>
+        <!-- Labels -->
+        <text x="155" y="80" fill="#b89fd8" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" dy="3">CORE 50–62.5 μm</text>
+        <text x="155" y="148" fill="#b89fd8" text-anchor="middle" font-family="Space Mono, monospace" font-size="7">MULTIPLE MODES · OM1-OM5 · ORANGE/AQUA</text>
+      </svg>
+      <p style="font-size:0.88rem; color:var(--muted); line-height:1.7; margin:0">A larger core allows multiple light modes to travel simultaneously, each at a slightly different angle. This causes modal dispersion — modes arrive at different times, limiting distance and bandwidth. MMF is ideal for shorter distances (up to ~550 m) in data centers and LANs, and works with lower-cost LED or VCSEL light sources.</p>
+      <br>
+      <table style="width:100%; font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--muted)">
+        <tr><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06); color:#b89fd8">Core Diameter</td><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06)">50 μm (OM3/4/5), 62.5 μm (OM1/2)</td></tr>
+        <tr><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06); color:#b89fd8">Jacket Color</td><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06)">Orange (OM1/2), Aqua (OM3/4), Lime (OM5)</td></tr>
+        <tr><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06); color:#b89fd8">Wavelengths</td><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06)">850 nm, 1300 nm</td></tr>
+        <tr><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06); color:#b89fd8">Distance</td><td style="padding:6px 0; border-bottom:1px solid rgba(0,212,255,0.06)">Up to 550 m (OM4 at 10G)</td></tr>
+        <tr><td style="padding:6px 0; color:#b89fd8">Standards</td><td style="padding:6px 0">OM1, OM2, OM3, OM4, OM5</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- MMF Grade table -->
+  <div class="reveal" style="margin-top:48px">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; margin-bottom:8px; color:#fff">
+      Multimode Fiber <em style="color:var(--accent)">Grade Classifications</em>
+    </h3>
+    <p style="font-size:0.9rem; color:var(--muted); margin-bottom:4px">OM1 through OM5 represent progressively improved performance specifications</p>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Grade</th>
+          <th>Core Ø</th>
+          <th>Jacket</th>
+          <th>Bandwidth (850nm)</th>
+          <th>Max 10G Reach</th>
+          <th>Max 100G Reach</th>
+          <th>Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-mm">OM1</span></td>
+          <td>62.5 μm</td>
+          <td>Orange</td>
+          <td>200 MHz·km</td>
+          <td>33 m</td>
+          <td>N/A</td>
+          <td>Legacy LAN</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-mm">OM2</span></td>
+          <td>50 μm</td>
+          <td>Orange</td>
+          <td>500 MHz·km</td>
+          <td>82 m</td>
+          <td>N/A</td>
+          <td>Legacy LAN</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-mm">OM3</span></td>
+          <td>50 μm</td>
+          <td>Aqua</td>
+          <td>2000 MHz·km</td>
+          <td>300 m</td>
+          <td>100 m</td>
+          <td>Data Centers</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-mm">OM4</span></td>
+          <td>50 μm</td>
+          <td>Aqua</td>
+          <td>4700 MHz·km</td>
+          <td>550 m</td>
+          <td>150 m</td>
+          <td>High-density DC</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-mm">OM5</span></td>
+          <td>50 μm</td>
+          <td>Lime Green</td>
+          <td>28000 MHz·km</td>
+          <td>550 m</td>
+          <td>400 m</td>
+          <td>SWDM, 400G DC</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Cable Construction Types -->
+  <div class="reveal" style="margin-top:60px">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; margin-bottom:24px; color:#fff">
+      Cable <em style="color:var(--accent)">Construction Types</em>
+    </h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">📦</span>
+        <h3>Tight-Buffered</h3>
+        <p>Each fiber is individually coated with a 900 μm tight buffer. Easier to handle and terminate; no gel mess. Ideal for indoor installations, patch cords, and plenum environments. Less crush resistance than loose-tube.</p>
+        <span class="tag">Indoor / Riser / Plenum</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔧</span>
+        <h3>Loose-Tube</h3>
+        <p>Fibers float freely in a gel-filled tube. The gel blocks moisture and provides a buffer against physical stress. Excellent for outdoor, direct-buried, and aerial installations where thermal expansion and contraction occur.</p>
+        <span class="tag">Outdoor / Direct Burial</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h3>Ribbon Fiber</h3>
+        <p>Multiple fibers bonded side by side in a flat ribbon, allowing mass fusion splicing of 12 or more fibers simultaneously. Extremely high fiber density per conduit; favored in high-count backbone and submarine cables.</p>
+        <span class="tag">High-Density / Backbone</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏗️</span>
+        <h3>Armored Cable</h3>
+        <p>A corrugated steel or aluminum armor layer added beneath the jacket provides crush resistance and rodent protection for direct burial without conduit, or in industrial environments with heavy mechanical hazards.</p>
+        <span class="tag">Direct Burial / Industrial</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌊</span>
+        <h3>Submarine Cable</h3>
+        <p>Highly specialized multi-layer construction with copper power conductor for repeater power, multiple steel armor layers, high-strand-count ribbon fiber bundles, and thick polyethylene jacket. Designed to survive ocean floor conditions for 25+ years.</p>
+        <span class="tag">Undersea / Transoceanic</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏠</span>
+        <h3>Drop Cable (FTTH)</h3>
+        <p>Lightweight, flexible cables designed for the "last mile" from street to premises. Often flat or figure-8 shaped for easy stapling along walls. May include a self-supporting messenger wire for aerial spans between pole and building.</p>
+        <span class="tag">FTTH / FTTB / FTTC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== CONNECTORS ===================== -->
+<section id="connectors">
+  <div class="reveal">
+    <div class="section-label">04 — Connectors</div>
+    <h2 class="section-title">Optical <em>Connectors</em></h2>
+    <p class="lead">Fiber optic connectors provide demountable, repeatable, low-loss connections between fibers and between fiber and equipment. Precision is everything — the mating surfaces must align to within microns.</p>
+  </div>
+
+  <div class="reveal">
+    <div class="connector-showcase">
+      <div class="connector-item">
+        <div class="connector-svg-wrap">
+          <svg viewBox="0 0 80 80" fill="none">
+            <rect x="20" y="30" width="40" height="20" rx="2" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.6)" stroke-width="1.5"/>
+            <rect x="35" y="28" width="10" height="4" rx="1" fill="rgba(0,212,255,0.4)"/>
+            <circle cx="40" cy="40" r="4" fill="rgba(0,212,255,0.8)"/>
+            <rect x="25" y="50" width="30" height="8" rx="1" fill="rgba(0,212,255,0.15)" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+            <text x="40" y="72" text-anchor="middle" fill="rgba(0,212,255,0.5)" font-family="Space Mono" font-size="6">SC</text>
+          </svg>
+        </div>
+        <span class="connector-name">SC</span>
+        <span class="connector-full">Subscriber / Standard Connector</span>
+        <p class="connector-desc">Push-pull latching, 2.5mm ferrule. The workhorse of telecom networks. Duplex SC adapters are standard in patch panels worldwide.</p>
+      </div>
+      <div class="connector-item">
+        <div class="connector-svg-wrap">
+          <svg viewBox="0 0 80 80" fill="none">
+            <rect x="28" y="28" width="24" height="24" rx="12" fill="rgba(0,212,255,0.08)" stroke="rgba(0,212,255,0.6)" stroke-width="1.5"/>
+            <circle cx="40" cy="40" r="5" fill="rgba(0,212,255,0.7)"/>
+            <path d="M40 28 L40 20 M40 52 L40 60" stroke="rgba(0,212,255,0.4)" stroke-width="2"/>
+            <text x="40" y="72" text-anchor="middle" fill="rgba(0,212,255,0.5)" font-family="Space Mono" font-size="6">FC</text>
+          </svg>
+        </div>
+        <span class="connector-name">FC</span>
+        <span class="connector-full">Ferrule Connector</span>
+        <p class="connector-desc">Threaded bayonet coupling for maximum stability. Excellent vibration resistance. Widely used in measurement equipment and single-mode telecom.</p>
+      </div>
+      <div class="connector-item">
+        <div class="connector-svg-wrap">
+          <svg viewBox="0 0 80 80" fill="none">
+            <rect x="22" y="33" width="36" height="14" rx="7" fill="rgba(123,94,167,0.12)" stroke="rgba(123,94,167,0.7)" stroke-width="1.5"/>
+            <circle cx="40" cy="40" r="4" fill="rgba(123,94,167,0.8)"/>
+            <rect x="34" y="20" width="12" height="13" rx="2" fill="rgba(123,94,167,0.2)" stroke="rgba(123,94,167,0.4)" stroke-width="1"/>
+            <text x="40" y="72" text-anchor="middle" fill="rgba(123,94,167,0.7)" font-family="Space Mono" font-size="6">ST</text>
+          </svg>
+        </div>
+        <span class="connector-name">ST</span>
+        <span class="connector-full">Straight Tip Connector</span>
+        <p class="connector-desc">Bayonet-style twist-lock mechanism with a 2.5mm ferrule. One of the earliest fiber connectors, still found in legacy campus network installations.</p>
+      </div>
+      <div class="connector-item">
+        <div class="connector-svg-wrap">
+          <svg viewBox="0 0 80 80" fill="none">
+            <rect x="25" y="30" width="30" height="20" rx="2" fill="rgba(0,212,255,0.08)" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"/>
+            <rect x="28" y="33" width="10" height="14" rx="1" fill="rgba(0,212,255,0.2)" stroke="rgba(0,212,255,0.5)" stroke-width="1"/>
+            <rect x="42" y="33" width="10" height="14" rx="1" fill="rgba(0,212,255,0.2)" stroke="rgba(0,212,255,0.5)" stroke-width="1"/>
+            <circle cx="33" cy="40" r="3" fill="rgba(0,212,255,0.7)"/>
+            <circle cx="47" cy="40" r="3" fill="rgba(0,212,255,0.7)"/>
+            <text x="40" y="72" text-anchor="middle" fill="rgba(0,212,255,0.5)" font-family="Space Mono" font-size="6">LC</text>
+          </svg>
+        </div>
+        <span class="connector-name">LC</span>
+        <span class="connector-full">Lucent Connector (Little Connector)</span>
+        <p class="connector-desc">1.25mm ferrule, snap-in RJ45-style latch. Half the size of SC. The dominant connector in modern data centers and SFP/SFP+ transceivers. High density, excellent performance.</p>
+      </div>
+      <div class="connector-item">
+        <div class="connector-svg-wrap">
+          <svg viewBox="0 0 80 80" fill="none">
+            <rect x="22" y="32" width="36" height="16" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.6)" stroke-width="1.5"/>
+            <rect x="28" y="35" width="10" height="10" rx="1" fill="rgba(201,168,76,0.3)"/>
+            <rect x="42" y="35" width="10" height="10" rx="1" fill="rgba(201,168,76,0.3)"/>
+            <circle cx="33" cy="40" r="3" fill="rgba(201,168,76,0.8)"/>
+            <circle cx="47" cy="40" r="3" fill="rgba(201,168,76,0.8)"/>
+            <text x="40" y="72" text-anchor="middle" fill="rgba(201,168,76,0.5)" font-family="Space Mono" font-size="6">MPO</text>
+          </svg>
+        </div>
+        <span class="connector-name">MPO</span>
+        <span class="connector-full">Multi-fiber Push-On</span>
+        <p class="connector-desc">Connects 8, 12, or 24 fibers simultaneously in a single connector body. The backbone of high-density 40G/100G/400G data center interconnects and pre-terminated trunk cables.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connector Detail Specs -->
+  <div class="reveal" style="margin-top:60px">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; margin-bottom:8px; color:#fff">
+      Connector <em style="color:var(--accent)">Technical Specifications</em>
+    </h3>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Connector</th>
+          <th>Ferrule Ø</th>
+          <th>Typical IL</th>
+          <th>Return Loss</th>
+          <th>Coupling</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SC</td><td>2.5 mm</td><td>&lt;0.3 dB</td><td>&gt;50 dB (APC)</td><td>Push-pull latch</td><td>Telecom, CATV, FTTH</td></tr>
+        <tr><td>LC</td><td>1.25 mm</td><td>&lt;0.3 dB</td><td>&gt;50 dB (APC)</td><td>RJ45-style latch</td><td>Data centers, SFP+</td></tr>
+        <tr><td>FC</td><td>2.5 mm</td><td>&lt;0.3 dB</td><td>&gt;60 dB (APC)</td><td>Threaded screw</td><td>Test equipment, SMF</td></tr>
+        <tr><td>ST</td><td>2.5 mm</td><td>&lt;0.5 dB</td><td>&gt;40 dB</td><td>Bayonet twist</td><td>Legacy campus nets</td></tr>
+        <tr><td>MU</td><td>1.25 mm</td><td>&lt;0.3 dB</td><td>&gt;40 dB</td><td>Push-pull</td><td>High-density, Japan</td></tr>
+        <tr><td>E2000</td><td>2.5 mm</td><td>&lt;0.1 dB</td><td>&gt;60 dB (APC)</td><td>Push-pull spring-cap</td><td>Low-loss telco</td></tr>
+        <tr><td>MPO/MTP</td><td>MT ferrule</td><td>&lt;0.5 dB</td><td>&gt;20 dB</td><td>Push-on</td><td>40/100/400G DC</td></tr>
+        <tr><td>SMA</td><td>3.175 mm</td><td>&lt;1.0 dB</td><td>&gt;25 dB</td><td>Threaded</td><td>Industrial / sensors</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Polish Types -->
+  <div class="reveal" style="margin-top:60px">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; margin-bottom:24px; color:#fff">
+      Ferrule <em style="color:var(--accent)">Polish Types</em>
+    </h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">⬜</span>
+        <h3>PC — Physical Contact</h3>
+        <p>The ferrule end-face is polished with a slight convex curve so the two fiber cores make physical contact. This reduces the air gap and improves return loss compared to flat (flat polish) connections.</p>
+        <p><span class="mono">Return Loss: &gt;40 dB</span></p>
+        <span class="tag">General purpose</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔵</span>
+        <h3>UPC — Ultra Physical Contact</h3>
+        <p>An extended polishing process creates a more refined dome geometry. UPC achieves significantly lower back-reflection. The blue connector color is the industry-standard identifier for UPC polish on SM connectors.</p>
+        <p><span class="mono">Return Loss: &gt;50 dB</span></p>
+        <span class="tag">Standard SMF telecom</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🟢</span>
+        <h3>APC — Angled Physical Contact</h3>
+        <p>The ferrule end-face is polished at an 8° angle. Reflected light is directed into the cladding rather than back down the fiber, achieving the lowest possible back-reflection. Green connector color standard. Critical for analog CATV and DWDM systems.</p>
+        <p><span class="mono">Return Loss: &gt;60 dB</span></p>
+        <span class="tag">CATV / FTTH / DWDM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== OPTICAL SPECS & PARAMETERS ===================== -->
+<section id="specs">
+  <div class="reveal">
+    <div class="section-label">05 — Key Parameters</div>
+    <h2 class="section-title">Optical <em>Performance Parameters</em></h2>
+    <p class="lead">Understanding these key parameters is essential for designing and troubleshooting fiber optic links. Each parameter represents a different aspect of signal quality and transmission capability.</p>
+  </div>
+
+  <ul class="numbered-list reveal">
+    <li>
+      <div class="list-content">
+        <h4>Attenuation (Signal Loss)</h4>
+        <p>The reduction in optical power as light travels through the fiber, measured in decibels per kilometer (dB/km). Caused by absorption (impurities in the glass), Rayleigh scattering (microscopic density variations), and bending losses. Standard SMF achieves ~0.2 dB/km at 1550 nm. Every connector, splice, and bend radius violation adds additional loss. The total link loss budget must be calculated before deployment.</p>
+      </div>
+    </li>
+    <li>
+      <div class="list-content">
+        <h4>Dispersion</h4>
+        <p>The spreading of optical pulses over distance, which limits bandwidth. <strong>Chromatic dispersion</strong> occurs because different wavelengths travel at slightly different speeds (material + waveguide dispersion). <strong>Modal dispersion</strong> occurs in multimode fiber because different modes travel different path lengths. Dispersion-shifted fiber (DSF) and non-zero dispersion-shifted fiber (NZ-DSF) are engineered to minimize this at working wavelengths.</p>
+      </div>
+    </li>
+    <li>
+      <div class="list-content">
+        <h4>Insertion Loss (IL)</h4>
+        <p>The optical power loss introduced by a connector, splice, or other passive component, expressed in dB. Connector insertion loss should typically be &lt;0.3 dB. A well-made fusion splice achieves &lt;0.02 dB. Mechanical splices typically introduce 0.1–0.5 dB. Total link IL must remain within the transceiver's link budget.</p>
+      </div>
+    </li>
+    <li>
+      <div class="list-content">
+        <h4>Return Loss / Back-Reflection</h4>
+        <p>The amount of light reflected back toward the source from a connector face or any refractive index discontinuity. High back-reflection destabilizes laser sources and degrades system performance. Measured in dB — the higher the number, the less reflection. APC connectors (&gt;60 dB) are mandatory for analog CATV signals which are extremely sensitive to back-reflection.</p>
+      </div>
+    </li>
+    <li>
+      <div class="list-content">
+        <h4>Numerical Aperture (NA)</h4>
+        <p>Defines the acceptance cone of light entering the fiber. NA = √(n₁² − n₂²) where n₁ is core and n₂ is cladding refractive index. Higher NA means wider acceptance angle and better light coupling from sources, but also more dispersion. SMF has NA ~0.12; multimode has NA ~0.20–0.275.</p>
+      </div>
+    </li>
+    <li>
+      <div class="list-content">
+        <h4>Bandwidth (Modal Bandwidth)</h4>
+        <p>For multimode fiber, the modal bandwidth (in MHz·km) determines how many bits per second can be transmitted over a given distance. OM4 fiber has an effective modal bandwidth (EMB) of 4700 MHz·km at 850 nm. For single-mode, bandwidth is effectively unlimited and limited only by chromatic dispersion and the transceiver.</p>
+      </div>
+    </li>
+    <li>
+      <div class="list-content">
+        <h4>Operating Wavelength Windows</h4>
+        <p>Silica glass has three primary low-loss transmission windows: <strong>850 nm</strong> (multimode, VCSELs), <strong>1310 nm</strong> (zero-dispersion point for SMF, good for metro), and <strong>1550 nm</strong> (minimum attenuation for SMF, EDFA amplifier window, DWDM). The extended L-band (1565–1625 nm) and S-band (1460–1530 nm) expand DWDM capacity further.</p>
+      </div>
+    </li>
+    <li>
+      <div class="list-content">
+        <h4>Polarization Mode Dispersion (PMD)</h4>
+        <p>In real fibers, manufacturing imperfections and external stress cause the two orthogonal polarization states of light to travel at slightly different speeds. PMD becomes significant at 10 Gbps and above over long distances, causing pulse spreading. Low-PMD fiber is required for high-speed long-haul systems.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== APPLICATIONS ===================== -->
+<section id="applications">
+  <div class="reveal">
+    <div class="section-label">06 — Applications</div>
+    <h2 class="section-title">Where <em>Fiber Optics</em> Power Our World</h2>
+    <p class="lead">From deep-sea communication cables to the endoscope in a hospital operating room, optical fiber technology underlies virtually every sector of modern infrastructure.</p>
+  </div>
+
+  <div class="card-grid reveal">
+    <div class="card">
+      <span class="card-icon">🌐</span>
+      <h3>Telecommunications</h3>
+      <p>Long-haul backbone networks, metropolitan area networks (MANs), and submarine cable systems that carry the vast majority of the world's voice and data traffic. DWDM systems multiplex 80–160 channels on a single fiber pair, each at 100G or 400G.</p>
+      <span class="tag">Long-haul / Metro / Subsea</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏢</span>
+      <h3>Data Centers</h3>
+      <p>High-density interconnects within and between data centers using multimode (OM3/OM4/OM5) for short reaches and single-mode for inter-facility links. MPO/MTP trunk cables, high-speed transceivers (QSFP28, QSFP56), and structured cabling form the fabric.</p>
+      <span class="tag">40G / 100G / 400G / 800G</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏠</span>
+      <h3>FTTH / Broadband Access</h3>
+      <p>Fiber to the Home (FTTH) delivers symmetrical gigabit internet directly to residences. PON (Passive Optical Network) architectures — GPON, XGS-PON, NG-PON2 — use passive splitters to serve multiple premises from a single fiber, eliminating active electronics in the outside plant.</p>
+      <span class="tag">GPON / XGS-PON / EPON</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏥</span>
+      <h3>Medical & Imaging</h3>
+      <p>Endoscopes, laparoscopes, and surgical laser delivery systems rely on flexible fiber bundles. Optical coherence tomography (OCT) uses fiber optics for non-invasive, high-resolution imaging of biological tissues. Photodynamic therapy delivers targeted laser energy via fiber catheters.</p>
+      <span class="tag">Endoscopy / OCT / Laser</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏭</span>
+      <h3>Industrial & Sensing</h3>
+      <p>Distributed temperature sensing (DTS) and distributed acoustic sensing (DAS) use fiber as a continuous sensor array along its entire length. Pipeline monitoring, structural health monitoring of bridges and dams, oil well logging, and perimeter security all leverage fiber sensing technology.</p>
+      <span class="tag">DTS / DAS / Structural</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎬</span>
+      <h3>Broadcast & AV</h3>
+      <p>Uncompressed 4K/8K video signal transport over SDI or SMPTE ST 2110 over IP networks in broadcast facilities. Long-run HDMI and DisplayPort fiber extenders for digital signage and live events. Audio-over-fiber for long-distance analog signal transmission.</p>
+      <span class="tag">SDI / SMPTE / HDMI</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🚊</span>
+      <h3>Transportation</h3>
+      <p>Railway signaling, traffic management systems, and trackside communications all depend on fiber optics for EMI-immune, high-bandwidth data transmission. Aviation uses fiber for fly-by-light control systems, cabin management, and ground communications.</p>
+      <span class="tag">Rail / Aviation / Smart Roads</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔬</span>
+      <h3>Defense & Aerospace</h3>
+      <p>Fiber gyroscopes (FOG) provide precision navigation without GPS. Tethered UAV communications, ship-to-submarine links, and electromagnetic-hardened military communication networks rely on fiber's immunity to electromagnetic pulses (EMP) and interception.</p>
+      <span class="tag">FOG / EMP-immune / Secure</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== INSTALLATION ===================== -->
+<section id="installation">
+  <div class="reveal">
+    <div class="section-label">07 — Installation & Splicing</div>
+    <h2 class="section-title">Installation, Splicing <em>&amp; Testing</em></h2>
+    <p class="lead">Proper installation technique is critical — a perfect fiber with poor connectorization performs worse than copper. Every step, from cable routing to OTDR certification, demands precision.</p>
+  </div>
+
+  <div class="two-col reveal">
+    <div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:#fff; margin-bottom:24px">
+        <em style="color:var(--accent)">Fusion Splicing</em>
+      </h3>
+      <p>Fusion splicing is the gold standard for permanent fiber-to-fiber connections. An electric arc momentarily melts the cleaved fiber ends together, creating a virtually seamless glass joint with insertion loss typically below 0.02 dB — indistinguishable from the fiber itself.</p>
+      <p>The process requires: precision cleaving (blade cleave or arc cleave), a fusion splicer that aligns fibers using core-alignment or profile alignment, the arc fusion cycle itself, and protection with a heat-shrink splice protector sleeve. Modern arc splicers are fully automated and achieve consistent results in under 15 seconds per splice.</p>
+      <p><strong style="color:var(--accent)">Mechanical splices</strong> use a precision alignment sleeve and index-matching gel to align and hold two cleaved fibers. Installation is faster and requires no electricity, but typical IL is 0.1–0.5 dB. Used for emergency repairs and low-fiber-count applications.</p>
+    </div>
+    <div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:#fff; margin-bottom:24px">
+        <em style="color:var(--accent)">Field Termination Methods</em>
+      </h3>
+      <p><strong style="color:#b89fd8">Pre-polished / Cleave-and-Crimp:</strong> A factory-polished stub fiber inside the connector is joined to the field fiber with index-matching gel. Fast and clean; no polishing required on-site. Typical IL 0.3–0.5 dB.</p>
+      <p><strong style="color:#b89fd8">Epoxy and Polish:</strong> The fiber is threaded through the connector, secured with UV or heat-cure epoxy, and the end-face is polished through a sequence of abrasive films. Produces excellent, low-IL connections (0.1–0.2 dB) but requires skill and time.</p>
+      <p><strong style="color:#b89fd8">Pre-terminated Assemblies:</strong> Factory-made patch cords and trunk cables with factory-polished connectors. Consistent quality, immediate deployment, no field tooling required. The preferred approach for data center deployments.</p>
+    </div>
+  </div>
+
+  <!-- Testing -->
+  <div class="reveal" style="margin-top:60px">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; margin-bottom:24px; color:#fff">
+      Testing &amp; <em style="color:var(--accent)">Certification</em>
+    </h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">📡</span>
+        <h3>OTDR — Optical Time Domain Reflectometer</h3>
+        <p>Sends a pulsed light signal down the fiber and measures backscattered and reflected light over time. Creates a detailed trace showing fiber length, splice loss, connector loss, bend losses, and breaks. The definitive tool for characterizing and troubleshooting installed fiber. Can measure fibers up to 200+ km.</p>
+        <span class="tag">Gold Standard</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">💡</span>
+        <h3>Optical Loss Test Set (OLTS)</h3>
+        <p>A light source and power meter pair that measures the end-to-end insertion loss of a fiber link. The simplest and most direct test for verifying that total link loss meets the power budget requirements. Required by TIA-568 and ISO/IEC 11801 for link certification.</p>
+        <span class="tag">IL Verification</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔍</span>
+        <h3>Visual Fault Locator (VFL)</h3>
+        <p>A visible red laser (635–650 nm) injected into the fiber allows the user to visually locate breaks, tight bends, and bad splices by observing red light leaking through the jacket. Essential for identifying problems within the first few kilometers, verifying fiber continuity, and identifying connectors in patch panels.</p>
+        <span class="tag">Field Troubleshooting</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔬</span>
+        <h3>Fiber Inspection Microscope</h3>
+        <p>400× digital inspection microscopes or video inspection probes examine connector end-faces for contamination (the #1 cause of fiber failures), scratches, chips, and defects. IEC 61300-3-35 defines four zones on a fiber end-face and acceptable defect criteria for each zone. Inspect before every connection — never mate a dirty connector.</p>
+        <span class="tag">End-face Inspection</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Best Practices -->
+  <div class="diagram-wrap reveal" style="margin-top:48px">
+    <div class="section-label" style="margin-bottom:24px">Installation Best Practices</div>
+    <div class="two-col" style="gap:40px">
+      <div>
+        <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--accent); margin-bottom:16px">Cable Handling Rules</h4>
+        <ul style="list-style:none; padding:0;">
+          <li style="padding:8px 0; border-bottom:1px solid rgba(0,212,255,0.06); font-size:0.88rem; color:var(--muted)">✦ Maintain minimum bend radius (typically 10× cable diameter, 20× when loaded)</li>
+          <li style="padding:8px 0; border-bottom:1px solid rgba(0,212,255,0.06); font-size:0.88rem; color:var(--muted)">✦ Never exceed maximum tensile load rating (typically 200–600 N short-term)</li>
+          <li style="padding:8px 0; border-bottom:1px solid rgba(0,212,255,0.06); font-size:0.88rem; color:var(--muted)">✦ Allow slack loops (service loops) at every termination point</li>
+          <li style="padding:8px 0; border-bottom:1px solid rgba(0,212,255,0.06); font-size:0.88rem; color:var(--muted)">✦ Never crush, kink, or twist fiber cables beyond rated parameters</li>
+          <li style="padding:8px 0; font-size:0.88rem; color:var(--muted)">✦ Support aerial spans properly; use rated aerial/self-supporting cable</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--accent); margin-bottom:16px">Connector Hygiene</h4>
+        <ul style="list-style:none; padding:0;">
+          <li style="padding:8px 0; border-bottom:1px solid rgba(0,212,255,0.06); font-size:0.88rem; color:var(--muted)">✦ Inspect every connector end-face before mating — always</li>
+          <li style="padding:8px 0; border-bottom:1px solid rgba(0,212,255,0.06); font-size:0.88rem; color:var(--muted)">✦ Clean with IEC-compliant dry or wet-dry cassette cleaners</li>
+          <li style="padding:8px 0; border-bottom:1px solid rgba(0,212,255,0.06); font-size:0.88rem; color:var(--muted)">✦ Cap all unmated connectors with dust caps at all times</li>
+          <li style="padding:8px 0; border-bottom:1px solid rgba(0,212,255,0.06); font-size:0.88rem; color:var(--muted)">✦ Never touch the fiber end-face with bare fingers</li>
+          <li style="padding:8px 0; font-size:0.88rem; color:var(--muted)">✦ Re-inspect after cleaning — clean until it passes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== WAVELENGTH DIVISION MULTIPLEXING ===================== -->
+<section>
+  <div class="reveal">
+    <div class="section-label">08 — Advanced Topics</div>
+    <h2 class="section-title">Wavelength Division <em>Multiplexing</em></h2>
+    <p class="lead">WDM technology combines multiple wavelengths (colors) of light onto a single fiber, multiplying capacity without laying additional cable — the most powerful capacity expansion tool in fiber optics.</p>
+  </div>
+  <div class="two-col reveal">
+    <div>
+      <div class="card" style="margin-bottom:24px">
+        <h3>CWDM — Coarse WDM</h3>
+        <p>Uses 18 wavelength channels spaced 20 nm apart across the 1270–1610 nm range. Lower cost passive filters; no temperature control required. Typical channel capacity 1–10 Gbps per wavelength. Ideal for metropolitan and access networks where cost is paramount over capacity.</p>
+        <span class="tag">20 nm spacing · 18 channels</span>
+      </div>
+      <div class="card">
+        <h3>DWDM — Dense WDM</h3>
+        <p>Extremely tight 0.8 nm (100 GHz) or 0.4 nm (50 GHz) channel spacing in the C-band (1530–1565 nm) and L-band (1565–1625 nm). Up to 160 channels per fiber pair, each carrying 100G or 400G. Requires thermoelectric-cooled lasers and precision filters. The technology behind transoceanic cables and core backbone networks.</p>
+        <span class="tag">0.8 nm spacing · 80–160 channels</span>
+      </div>
+    </div>
+    <div>
+      <p>DWDM systems can carry petabits of data per second across a single fiber pair when combined with advanced modulation formats like DP-16QAM and DP-64QAM. Erbium-doped fiber amplifiers (EDFAs) amplify all DWDM channels simultaneously every 80–100 km without converting to electrical signals, enabling truly transparent photonic networks spanning thousands of kilometers.</p>
+      <div class="callout" style="margin-top:24px">
+        A single DWDM fiber pair can theoretically carry more than 100 terabits per second — equivalent to transmitting 10 million HD movies every second.
+        <span class="callout-source">— Fiber Optic Capacity Frontier</span>
+      </div>
+      <p>Modern <span class="hl">coherent optical transceivers</span> use advanced DSP to implement polarization-division multiplexing and multilevel modulation, squeezing ever more bits into each photon. Software-defined optical networking (SDON) enables flexible grid DWDM with variable bandwidth channels.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== LIGHT SOURCES ===================== -->
+<section>
+  <div class="reveal">
+    <div class="section-label">09 — Light Sources & Detectors</div>
+    <h2 class="section-title">Lasers, LEDs &amp; <em>Photodetectors</em></h2>
+    <p class="lead">The transmitter converts electrical signals to optical, and the receiver converts light back to electrical — the fundamental optoelectronic interface of every fiber link.</p>
+  </div>
+  <div class="card-grid reveal">
+    <div class="card">
+      <span class="card-icon">🔦</span>
+      <h3>LED (Light Emitting Diode)</h3>
+      <p>Broad spectral width (~30–50 nm), incoherent light source. Low cost, long lifetime, but limited modulation bandwidth (~200–500 MHz). Used with multimode fiber in lower-speed, shorter-reach applications (Ethernet up to 100 Mbps over OM1/OM2). Largely superseded by VCSELs for modern MMF applications.</p>
+      <span class="tag">Multimode / Legacy</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <h3>VCSEL (Vertical-Cavity Surface-Emitting Laser)</h3>
+      <p>Low-cost, efficient 850 nm laser source that emits perpendicular to the wafer surface, enabling wafer-level testing. Modulation bandwidths up to 25 GHz. The dominant source for multimode fiber Ethernet (1G to 100G and beyond). OM5 fiber is optimized for VCSEL operation across 840–960 nm for SWDM4.</p>
+      <span class="tag">850 nm · Multimode · Data Center</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">💎</span>
+      <h3>DFB Laser (Distributed Feedback)</h3>
+      <p>Single-frequency, narrow-linewidth (~1 MHz) laser for single-mode fiber. Uses a Bragg grating in the active region to enforce single-wavelength operation. The standard source for DWDM systems, long-haul telecom, and coherent transmission. Available across the full C-band wavelength range with ITU-T grid compliance.</p>
+      <span class="tag">1310/1550 nm · SMF · DWDM</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌀</span>
+      <h3>FP Laser (Fabry-Pérot)</h3>
+      <p>A resonant cavity laser with a broad multi-mode spectrum. Lower cost than DFB but unsuitable for DWDM. Used in metro and access networks with direct modulation. Chromatic dispersion limits reach on SMF due to the ~3–5 nm spectral width.</p>
+      <span class="tag">Metro / Access</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎯</span>
+      <h3>PIN Photodiode</h3>
+      <p>The standard receiver device. A reverse-biased p-i-n semiconductor junction converts photons to electron-hole pairs (photocurrent). High quantum efficiency, low noise, bandwidth up to several GHz. Used in the vast majority of fiber optic receivers from access networks to data centers.</p>
+      <span class="tag">Receiver · Low noise</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🚀</span>
+      <h3>APD (Avalanche Photodiode)</h3>
+      <p>Operates with internal gain through avalanche multiplication, providing 10–40 dB of sensitivity advantage over PIN diodes. Used in long-haul and OTDR instruments where maximum sensitivity is required to detect extremely weak optical signals. Requires precise temperature-controlled bias voltage.</p>
+      <span class="tag">Long-haul · OTDR · High sensitivity</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== STANDARDS ===================== -->
+<section>
+  <div class="reveal">
+    <div class="section-label">10 — Standards & Organizations</div>
+    <h2 class="section-title">Governing <em>Standards</em></h2>
+    <p class="lead">Global interoperability depends on a comprehensive framework of international standards governing every aspect of fiber optic cables, connectors, and systems.</p>
+  </div>
+  <div class="two-col reveal">
+    <div>
+      <table class="spec-table" style="margin-top:0">
+        <thead><tr><th>Standard</th><th>Scope</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">ITU-T G.652</td><td>Standard SMF (OS1/OS2)</td></tr>
+          <tr><td class="mono">ITU-T G.655</td><td>Non-zero DSF (NZDSF)</td></tr>
+          <tr><td class="mono">ITU-T G.657</td><td>Bend-insensitive SMF (FTTH)</td></tr>
+          <tr><td class="mono">IEC 60793</td><td>Optical fiber specifications</td></tr>
+          <tr><td class="mono">IEC 61300</td><td>Fiber optic interconnecting devices</td></tr>
+          <tr><td class="mono">IEC 61754</td><td>Connector interface standards</td></tr>
+          <tr><td class="mono">ISO/IEC 11801</td><td>Generic cabling for customer premises</td></tr>
+          <tr><td class="mono">TIA-568</td><td>US cabling standard (ANSI/TIA)</td></tr>
+          <tr><td class="mono">TIA-492</td><td>Fiber performance detail specs</td></tr>
+          <tr><td class="mono">IEEE 802.3</td><td>Ethernet physical layer standards</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p>The International Telecommunication Union (ITU-T) defines fiber types (G-series), DWDM channel plans (G.694), and optical system specifications. The International Electrotechnical Commission (IEC) standardizes components, test methods, and installation practices. IEEE defines the Ethernet protocol stack including fiber physical layers.</p>
+      <p>In the United States, the Telecommunications Industry Association (TIA) publishes the widely-adopted TIA-568 structured cabling standards and the FOCIS (Fiber Optic Connector Intermateability Standards) series. The Fiber Optic Association (FOA) provides education and certification programs (CFOT, CFOS) for fiber optic technicians.</p>
+      <div class="callout" style="margin-top:24px; font-size:0.95rem">
+        Always verify that equipment and cable plants comply with the relevant standards before deployment — non-compliant installations may not qualify for manufacturer warranties.
+        <span class="callout-source">— Installation Best Practice</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== ADVANTAGES vs COPPER ===================== -->
+<section>
+  <div class="reveal">
+    <div class="section-label">11 — Comparison</div>
+    <h2 class="section-title">Fiber vs <em>Copper</em></h2>
+    <p class="lead">A direct comparison of the fundamental characteristics that determine when fiber is the right technology — and when copper remains adequate.</p>
+  </div>
+  <div class="reveal">
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Optical Fiber</th>
+          <th>Copper (Cat6A/Cat8)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bandwidth</td>
+          <td><span class="badge badge-good">Virtually unlimited</span> (Tbps per fiber)</td>
+          <td>Up to 40 Gbps (Cat8, 30m limit)</td>
+        </tr>
+        <tr>
+          <td>Distance</td>
+          <td><span class="badge badge-good">Up to 80+ km</span> (SMF without repeater)</td>
+          <td>100 m max (Cat6A at 10G)</td>
+        </tr>
+        <tr>
+          <td>Signal Loss</td>
+          <td>0.2 dB/km (SMF at 1550 nm)</td>
+          <td>~20 dB/100m at 500 MHz</td>
+        </tr>
+        <tr>
+          <td>EMI Immunity</td>
+          <td><span class="badge badge-good">Complete — glass is non-conductive</span></td>
+          <td>Susceptible — requires shielding (STP)</td>
+        </tr>
+        <tr>
+          <td>Security</td>
+          <td><span class="badge badge-good">Very difficult to tap undetected</span></td>
+          <td>Inductive tapping possible</td>
+        </tr>
+        <tr>
+          <td>Weight / Size</td>
+          <td><span class="badge badge-good">Much lighter and thinner</span></td>
+          <td>Heavier, bulkier for equivalent BW</td>
+        </tr>
+        <tr>
+          <td>Cost (cable)</td>
+          <td>Higher material cost</td>
+          <td><span class="badge badge-good">Lower material cost</span></td>
+        </tr>
+        <tr>
+          <td>Cost (termination)</td>
+          <td>Higher skill / equipment required</td>
+          <td><span class="badge badge-good">Simple field termination</span></td>
+        </tr>
+        <tr>
+          <td>Power over Cable</td>
+          <td>Not possible (PoF research stage)</td>
+          <td><span class="badge badge-good">PoE up to 90W (802.3bt)</span></td>
+        </tr>
+        <tr>
+          <td>Bend Sensitivity</td>
+          <td>Bend-insensitive fiber (G.657A1/A2) available</td>
+          <td><span class="badge badge-good">Very flexible</span></td>
+        </tr>
+        <tr>
+          <td>Lifespan</td>
+          <td><span class="badge badge-good">25–50+ years in service</span></td>
+          <td>10–25 years typically</td>
+        </tr>
+        <tr>
+          <td>Safety</td>
+          <td>No electrical shock risk; eye safety needed</td>
+          <td>Electrical shock / fire risk at higher voltages</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== FUTURE ===================== -->
+<section>
+  <div class="reveal">
+    <div class="section-label">12 — Future Frontiers</div>
+    <h2 class="section-title">The Future of <em>Optical Fiber</em></h2>
+    <p class="lead">Fiber optic technology continues to evolve rapidly, pushing toward higher speeds, greater intelligence, and entirely new applications.</p>
+  </div>
+  <div class="card-grid reveal">
+    <div class="card">
+      <span class="card-icon">🌈</span>
+      <h3>Multi-Core & Few-Mode Fiber</h3>
+      <p>Space-division multiplexing (SDM) encodes data in multiple spatial paths — either in separate cores within one fiber (MCF) or in multiple modes of a few-mode fiber (FMF). Lab demonstrations have achieved petabit-per-second capacities on single fiber spans.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤖</span>
+      <h3>Hollow-Core Fiber</h3>
+      <p>Light guided through air or inert gas rather than glass. Latency 30% lower than conventional fiber (light travels faster in air). Near-zero non-linear effects enable extremely high power handling. Already deployed in latency-critical financial trading networks.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔐</span>
+      <h3>Quantum Fiber Networks</h3>
+      <p>Quantum key distribution (QKD) uses single photons to transmit cryptographic keys with information-theoretic security — any eavesdropping disturbs the quantum state and is immediately detectable. City-scale quantum fiber networks are now operational in China, Japan, and Europe.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <h3>Photonic Integrated Circuits</h3>
+      <p>Silicon photonics enables the integration of fiber optic functions — lasers, modulators, switches, amplifiers — onto silicon chips using standard semiconductor fabrication. Dramatically reduces cost and power consumption of fiber optic transceivers for data centers.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌍</span>
+      <h3>Pervasive Sensing Infrastructure</h3>
+      <p>Every installed fiber cable can simultaneously serve as a distributed sensor network measuring temperature, vibration, strain, acoustics, and even seismic activity along its entire length. The existing global fiber plant becomes a planet-scale sensing nervous system.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚛️</span>
+      <h3>800G and Beyond</h3>
+      <p>800 Gbps transceivers are already commercial, with 1.6 Tbps in active development. Beyond 2026, 3.2 Tbps coherent transponders leveraging advanced DSP, higher-order modulation (DP-256QAM), and wider-band amplifiers will redefine backbone network capacity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <span class="footer-logo">OPTIFIBER</span>
+  <p>A comprehensive technical reference on optical cables and connectors.</p>
+  <p style="margin-top:8px; opacity:0.4">All specifications representative of industry standards. Verify exact parameters with manufacturer datasheets for critical system design.</p>
+</footer>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  // --- Custom Cursor ---
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.15;
+    ry += (my - ry - 18) * 0.15;
+    cursorRing.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .card, .connector-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursorRing.style.width = '56px';
+      cursorRing.style.height = '56px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursorRing.style.width = '36px';
+      cursorRing.style.height = '36px';
+    });
+  });
+
+  // --- Progress Bar ---
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    progress.style.transform = `scaleX(${pct})`;
+  });
+
+  // --- Scroll Reveal ---
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // --- Fiber Optic Canvas Background ---
+  const canvas = document.getElementById('fiber-bg');
+  const ctx = canvas.getContext('2d');
+  let W, H, fibers = [];
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); initFibers(); });
+
+  class Fiber {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.len = 80 + Math.random() * 200;
+      this.hue = Math.random() > 0.7 ? 200 : (Math.random() > 0.5 ? 270 : 190);
+      this.alpha = 0.15 + Math.random() * 0.4;
+      this.pulse = Math.random() * Math.PI * 2;
+      this.pulseSpeed = 0.01 + Math.random() * 0.03;
+      this.angle = Math.random() * Math.PI * 2;
+      this.curve = (Math.random() - 0.5) * 0.8;
+      this.photonPos = 0;
+      this.hasPhoton = Math.random() > 0.6;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.pulse += this.pulseSpeed;
+      if (this.hasPhoton) {
+        this.photonPos += 0.012;
+        if (this.photonPos > 1) this.photonPos = 0;
+      }
+      if (this.x < -300 || this.x > W + 300 || this.y < -300 || this.y > H + 300) this.reset();
+    }
+    draw(ctx) {
+      const a = this.alpha * (0.6 + 0.4 * Math.sin(this.pulse));
+      const ex = this.x + Math.cos(this.angle) * this.len;
+      const ey = this.y + Math.sin(this.angle) * this.len;
+      const cx1 = this.x + Math.cos(this.angle + Math.PI/2) * this.curve * this.len * 0.5;
+      const cy1 = this.y + Math.sin(this.angle + Math.PI/2) * this.curve * this.len * 0.5;
+
+      const grad = ctx.createLinearGradient(this.x, this.y, ex, ey);
+      grad.addColorStop(0, `hsla(${this.hue},80%,65%,0)`);
+      grad.addColorStop(0.3, `hsla(${this.hue},80%,65%,${a})`);
+      grad.addColorStop(0.7, `hsla(${this.hue},80%,65%,${a})`);
+      grad.addColorStop(1, `hsla(${this.hue},80%,65%,0)`);
+
+      ctx.beginPath();
+      ctx.moveTo(this.x, this.y);
+      ctx.quadraticCurveTo(cx1, cy1, ex, ey);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 0.8 + Math.sin(this.pulse) * 0.4;
+      ctx.stroke();
+
+      // Photon dot traveling along fiber
+      if (this.hasPhoton) {
+        const t = this.photonPos;
+        const qx = (1-t)*(1-t)*this.x + 2*(1-t)*t*cx1 + t*t*ex;
+        const qy = (1-t)*(1-t)*this.y + 2*(1-t)*t*cy1 + t*t*ey;
+        ctx.beginPath();
+        ctx.arc(qx, qy, 1.5, 0, Math.PI*2);
+        ctx.fillStyle = `hsla(${this.hue},100%,85%,${a * 1.5})`;
+        ctx.shadowColor = `hsl(${this.hue},100%,70%)`;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+  }
+
+  function initFibers() {
+    fibers = Array.from({ length: 60 }, () => new Fiber());
+  }
+  initFibers();
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    fibers.forEach(f => { f.update(); f.draw(ctx); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+</body>
+</html>
